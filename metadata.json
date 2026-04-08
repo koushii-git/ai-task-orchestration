@@ -1,0 +1,5 @@
+{
+  "name": "OpenEnv: AI Task Orchestration",
+  "description": "A benchmark environment for AI agents to learn planning and task execution under constraints like deadlines and dependencies.",
+  "requestFramePermissions": []
+}

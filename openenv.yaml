@@ -1,0 +1,45 @@
+# OpenEnv Configuration
+name: "Task Orchestration Environment"
+version: "1.0.0"
+description: "A benchmark environment for evaluating AI agents on sequential decision-making under constraints."
+
+observation_space:
+  type: "dict"
+  properties:
+    currentTime: { type: "number", min: 0, max: 100 }
+    remainingTime: { type: "number", min: 0, max: 100 }
+    tasks:
+      type: "list"
+      items:
+        type: "object"
+        properties:
+          id: { type: "string" }
+          priority: { type: "string", enum: ["low", "medium", "high"] }
+          deadline: { type: "number" }
+          duration: { type: "number" }
+          dependencies: { type: "list", items: { type: "string" } }
+          status: { type: "string", enum: ["pending", "completed", "failed"] }
+
+action_space:
+  type: "discrete"
+  actions:
+    - name: "execute_task"
+      parameters: { taskId: "string" }
+    - name: "skip"
+    - name: "reprioritize"
+      parameters: { taskId: "string", newPriority: "string" }
+
+reward_specification:
+  positive:
+    - "Task completion: 10 * priority_weight"
+    - "On-time bonus: +5"
+  negative:
+    - "Dependency violation: -10"
+    - "Missed deadline: -10"
+    - "Invalid action: -5"
+    - "Skip penalty: -1"
+
+difficulty_levels:
+  - "easy"
+  - "medium"
+  - "hard"
